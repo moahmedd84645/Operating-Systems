@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار تفاعلي: نظم التشغيل</title>
+    <link rel="icon" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAAAAAAAAAAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAApkZXNjAAAA/AAAAHxjcHJ0AAABfAAAAA53dHB0AAABoAAAABRia3B0AAABtAAAABRyWFlaAAAByAAAABRnWFlaAAAB3AAAABRiWFlaAAACAAAAABRyVFJDAAACFAAAACBnVFJDAAACFAAAACBiVFJDAAACFAAAACBjaGFkAAACVAAAACRiVFJDAAACFAAAACBiVFJDAAACFAAAACBiVFJDAAACFAAAACBtextAAAAAENvcHlyaWdodCAoYykgMTk5OCBHcmFlbSBXaWxsaWFtcy4gIEFsbCByaWdodHMgcmVzZXJ2ZWQuAFhZWiAAAAAAAAD21gABAAAAANMtWFlaIAAAAAAAAABLAAAAKpNpVFJDAAAAAAAAHAAAAABYWVogAAAAAAAA81EAAQAAAAEWzFhZWiAAAAAAAAB0ugABAAAAORZYWVogAAAAAAAAY3UAAQAAAAORlGN1cnYAAAAAAAAAAQIzAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAEgASADASIAAhEBAxEB/8QAGwABAAMBAQEBAAAAAAAAAAAAAAECBAMFBgf/xAAzEAACAgIBAgUCBAUEAwAAAAAAAQIRAxIEBSExQVETYSJxMoGRFJGhsULB0fAUIzPh8f/EABgBAQEBAQEAAAAAAAAAAAAAAAABAgME/8QAHhEBAQEAAwEAAwEBAAAAAAAAAAECEQMhEjFBURMyYXH/2gAMAwEAAhEDEQA/APx03wMNAAAAAAAAAACgAAAigQAAYAIAAAAAAAAAAAAAAAAFAAAABAoAABgAgAAAAAAAAAAAAAAAAAAUEAAgKAAAYAIAAAAAAAAAAAAAAAAAAFAAgAAAAAAAEAAAAAAAAGCCgACgAAAAAAAAAAAAAAAAAAAAAAQKAACChgAAAAAAAAAAAAAAAAAAAAAAIAAUEBigAAAAAAAAAAAAAAAAAAAAABgAgAAAAAAAAAAAAAAAAAAAAAAUEACEaAAVQAAAAAAAAAAAAAAAAAAEAAAAgAUEAAAAAAAAAAAAAAAAAAAAAAAACAAFAAAAAAAAAAAAAAAAAAAACgoQCKgCgAAAAAAAAAAAAAAAAAAABQIABQAAAAAAAAAAAAAAAAAAAAAAoIAFAAAAAAAAAAAAAAAAAAAAAAIAAUEAAAAAAAAAAAAAAAAAAAAACEAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBCgAAAAAAAAAAAAAAAAAAAAgBQQAAAAAAAAAAAAAAAAAAAAgACgAAAAAAAAAAAAAAAAAAgAAUEAAAAAAAAAAAAAAAAAAAAAIAAUAAAAAAAAAAAAAAAAAACAABQAAAAAAAAAAAAAAAAAIAAEAAAAAAUEAAAAAAAAAAAAAAAAGACAABQQAAAAAAAAAAAAAAAAACAABQQAAAAAAAAAAAAAAAAACBABQAAAAAAAAAAAAAAAAQgAAUEAAAAAAAAAAAAAAAAACEACAoAAAAAAAgoAAAAAAAAAAAAAAGNugBQQAAAAAAAAAAAAAAAAAAIDBQAIAAAAAAAFAAABAAAAAAAAAAAAgMUCAoAAAAAAAABAAAAAAAAAAAAEDFAgKAAAAAAAABAAAAAAAABgAgABQQAAAAAAAAAAAAEDFAgKAAABMgAAAAAAAAACADBAoIAFAAAAAAAAAAAAAAgMFAgAAAAAKAAAAAAAAAAEAADBAoIAFAAAAAAAAAAAAAAAAAgMFAgAAAKAAAEAAAAAEAAEAAKCAoEAAAAAAAQKAABAAKAAIAAAAAAAAAAAAAAAAAAABAoAIAAFBAVAAAAABAoAIAABAAKCAoAAAAAAAAQKAABAAFAAgAAAAAAAAAAAAAAAAAAQKA//Z">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 50%, #5b21b6 100%);
+            color: #e5e7eb; /* Light text color for dark background */
+        }
+        .quiz-card {
+            background-color: rgba(17, 24, 39, 0.5); /* Dark semi-transparent background */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .option-label {
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.2s ease-in-out;
+            transform: scale(1);
+            background-color: rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+        .option-label:hover {
+            border-color: #a78bfa;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.02);
+        }
+        .option-label.selected {
+             pointer-events: none;
+        }
+        .option-label.correct {
+            background-color: #16a34a; /* Brighter green */
+            border-color: #4ade80;
+            color: #ffffff;
+            font-weight: 700;
+            transform: scale(1.05);
+        }
+        .option-label.incorrect {
+            background-color: #dc2626; /* Brighter red */
+            border-color: #f87171;
+            color: #ffffff;
+            font-weight: 700;
+            transform: scale(1.05);
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) scale(1.05); }
+            25% { transform: translateX(-5px) scale(1.05); }
+            75% { transform: translateX(5px) scale(1.05); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .question-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        .btn {
+             transition: all 0.2s ease-in-out;
+             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <div class="container mx-auto p-4 md:p-6 min-h-screen flex flex-col items-center justify-center">
+        
+        <header class="text-center mb-6">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">اختبار نظم التشغيل</h1>
+            <p class="text-indigo-200 mt-2 text-lg">استعد للامتحان بأقوى الأسئلة</p>
+        </header>
+
+        <div id="quiz-area" class="quiz-card p-6 md:p-10 w-full max-w-3xl">
+            
+            <div id="progress-container" class="mb-6">
+                 <p id="progress-text" class="text-center text-lg text-indigo-300 font-bold mb-6">السؤال <span id="current-q-num">1</span> من 150</p>
+            </div>
+            
+            <div id="quiz-container" class="question-fade-in">
+                <!-- Question and options will be dynamically inserted here -->
+            </div>
+            
+            <div id="results-container" class="hidden text-center question-fade-in">
+                <h2 class="text-3xl font-bold mb-4 text-white">اكتمل الاختبار!</h2>
+                <p class="text-3xl font-bold text-indigo-300 mb-2">نتيجتك النهائية</p>
+                <div class="my-6">
+                    <p class="text-7xl font-black text-white"><span id="final-score">0</span><span class="text-3xl font-bold">/ 150</span></p>
+                </div>
+                 <button id="reset-btn-final" class="btn w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-8 rounded-lg text-lg">
+                    ابدأ اختبارًا جديدًا
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const finalScoreElement = document.getElementById('final-score');
+        const resetBtnFinal = document.getElementById('reset-btn-final');
+        const progressContainer = document.getElementById('progress-container');
+        const currentQNum = document.getElementById('current-q-num');
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let isAnswered = false; // Guard flag to prevent multiple selections
+
+        const questions = [
+            // Section 1: OS Fundamentals (20 Questions) - Easy to Medium
+            { question: "ما هو الدور الأساسي لنظام التشغيل؟", options: ["تشغيل الفيديوهات فقط", "إدارة موارد الجهاز وتوفير بيئة تشغيلية للمستخدم والتطبيقات", "الحماية من الفيروسات فقط", "تسريع الألعاب"], correctAnswer: 1 },
+            { question: "أي من التالي يعتبر الوسيط بين المستخدم ومكونات الجهاز المادية؟", options: ["متصفح الإنترنت", "برنامج مكافحة الفيروسات", "نظام التشغيل", "حزمة مايكروسوفت أوفيس"], correctAnswer: 2 },
+            { question: "ما هي النواة (Kernel) في نظام التشغيل؟", options: ["واجهة المستخدم الرسومية", "الجزء المركزي الذي يتحكم في إدارة الموارد", "نظام إدارة الملفات", "برنامج لتصفح الإنترنت"], correctAnswer: 1 },
+            { question: "ما هو الغلاف (Shell) في نظام التشغيل؟", options: ["الجزء المسؤول عن حماية النظام", "واجهة تفاعلية بين المستخدم والنظام لإدخال الأوامر", "الجزء الذي يدير الذاكرة", "نواة النظام"], correctAnswer: 1 },
+            { question: "ما الفرق الرئيسي بين واجهة المستخدم الرسومية (GUI) والواجهة النصية (CLI)؟", options: ["GUI تعتمد على الأيقونات، بينما CLI تعتمد على كتابة الأوامر", "CLI أسرع دائمًا من GUI", "GUI تستخدم في لينكس فقط", "لا يوجد فرق بينهما"], correctAnswer: 0 },
+            { question: "ما هي وظيفة إدارة العمليات (Process Management)؟", options: ["توزيع مساحة الذاكرة", "تنظيم تشغيل العمليات المتعددة وتخصيص الموارد لها", "إدارة الاتصال بالشبكات", "تخزين البيانات"], correctAnswer: 1 },
+            { question: "ما هي وظيفة إدارة الذاكرة (Memory Management)؟", options: ["تتبع استخدام القرص الصلب", "مراقبة تخصيص واستخدام الذاكرة الرئيسية (RAM)", "تنظيم الملفات", "تسريع المعالج"], correctAnswer: 1 },
+            { question: "ما هي استدعاءات النظام (System Calls)؟", options: ["مكالمات فيديو عبر النظام", "طريقة تواصل التطبيقات مع النواة لطلب خدمات", "رسائل خطأ تظهر للمستخدم", "أوامر صوتية للنظام"], correctAnswer: 1 },
+            { question: "ماذا تفعل إدارة الأمان (Security Management)؟", options: ["تزيد سرعة الإنترنت", "تحمي النظام من التهديدات وتراقب الوصول للموارد", "تدير الطابعات", "تنظم الملفات"], correctAnswer: 1 },
+            { question: "ما هو الـ (Driver) أو برنامج التشغيل؟", options: ["سائق سيارة", "برنامج وسيط يسمح لنظام التشغيل بالتواصل مع قطعة هاردوير معينة", "برنامج لتصفح الإنترنت", "جزء من النواة"], correctAnswer: 1 },
+            { question: "ما هو الـ (Booting Process)؟", options: ["عملية إغلاق الجهاز", "عملية تحديث النظام", "عملية بدء تشغيل الحاسوب وتحميل نظام التشغيل", "عملية فحص الفيروسات"], correctAnswer: 2 },
+            { question: "ما هو أول ما يتم تنفيذه عند الضغط على زر التشغيل؟", options: ["Kernel", "Windows", "BIOS/UEFI", "Shell"], correctAnswer: 2 },
+            { question: "ماذا يعني مصطلح 'مفتوح المصدر' (Open Source)؟", options: ["أن البرنامج مجاني فقط", "أن كود المصدر للبرنامج متاح للجميع ليراه ويعدله", "أن البرنامج يعمل على كل الأجهزة", "أن البرنامج آمن 100%"], correctAnswer: 1 },
+            { question: "ما هو 'الجدار الناري' (Firewall)؟", options: ["جدار مقاوم للحريق", "نظام أمان شبكي يراقب ويتحكم في حركة مرور الشبكة", "برنامج لتنظيف الملفات", "جزء من المعالج"], correctAnswer: 1 },
+            { question: "ما هو الفرق بين 'السكون' (Sleep) و'الإسبات' (Hibernate)؟", options: ["لا فرق بينهما", "السكون يحفظ الحالة في الرام، والإسبات يحفظها في الهارد ديسك", "الإسبات أسرع", "السكون يغلق كل البرامج"], correctAnswer: 1 },
+            { question: "ماذا يعني 'التشفير' (Encryption)؟", options: ["إخفاء الملفات", "عملية تحويل البيانات إلى رمز لمنع الوصول غير المصرح به", "ضغط الملفات", "تغيير اسم الملف"], correctAnswer: 1 },
+            { question: "أي من التالي ليس من وظائف نظام التشغيل الأساسية؟", options: ["إدارة المعالج", "إدارة الذاكرة", "تحرير الفيديو باحترافية", "إدارة الملفات"], correctAnswer: 2 },
+            { question: "ماذا يعني مصطلح 'تعدد المهام' (Multitasking)؟", options: ["القدرة على استخدام أكثر من شاشة", "قدرة النظام على تشغيل عدة برامج في نفس الوقت", "القدرة على الاتصال بأكثر من شبكة", "القدرة على استخدام النظام لعدة مستخدمين"], correctAnswer: 1 },
+            { question: "ما هي 'الصلاحيات' (Permissions) في أنظمة الملفات؟", options: ["تراخيص قيادة", "مجموعة من القواعد تحدد من يمكنه قراءة أو كتابة أو تنفيذ ملف", "إعدادات اللغة", "ألوان المجلدات"], correctAnswer: 1 },
+            { question: "ما الغرض من 'سلة المحذوفات' (Recycle Bin)؟", options: ["لحذف الملفات بشكل دائم", "مكان مؤقت للملفات المحذوفة يسمح باستعادتها", "لتخزين الملفات المهمة", "لإعادة تدوير الورق"], correctAnswer: 1 },
+            
+            // Section 2: History & Types of OS (20 Questions) - Easy to Medium
+            { question: "في أي جيل من تطور أنظمة التشغيل ظهرت البطاقات المثقوبة؟", options: ["الجيل الأول (1950)", "الجيل الثاني (1960)", "الجيل الثالث (1970)", "الجيل الرابع (1980)"], correctAnswer: 0 },
+            { question: "في أي جيل ظهرت أنظمة التشغيل متعددة المستخدمين (Multi-user)؟", options: ["الجيل الأول", "الجيل الثاني", "الجيل الثالث (1970)", "الجيل الرابع"], correctAnswer: 2 },
+            { question: "ما هو التطور الرئيسي في الجيل الرابع لأنظمة التشغيل؟", options: ["تعدد المهام", "الواجهات الرسومية", "دعم الشبكات والإنترنت وزيادة الأمان", "استخدام الترانزستور"], correctAnswer: 2 },
+            { question: "أي من التالي هو مثال على نظام تشغيل مكتبي؟", options: ["iOS", "Android", "Linux", "VxWorks"], correctAnswer: 2 },
+            { question: "أي من التالي هو مثال على نظام تشغيل محمول؟", options: ["Windows 11", "macOS", "Android", "Linux Mint"], correctAnswer: 2 },
+            { question: "ما الغرض من أنظمة التشغيل المدمجة (Embedded OS)؟", options: ["تشغيل الخوادم العملاقة", "تشغيل أجهزة تقوم بوظائف محددة مثل الأجهزة الطبية", "الألعاب فقط", "تصفح الإنترنت"], correctAnswer: 1 },
+            { question: "ما هي السمة الأساسية لأنظمة تشغيل الزمن الحقيقي (RTOS)؟", options: ["الواجهة الجميلة", "دعم عدد كبير من المستخدمين", "الاستجابة الفورية للأحداث دون تأخير", "حجمها الصغير"], correctAnswer: 2 },
+            { question: "نظام تشغيل Windows Embedded هو مثال على:", options: ["نظام تشغيل محمول", "نظام تشغيل مدمج", "نظام تشغيل مكتبي", "نظام تشغيل خوادم"], correctAnswer: 1 },
+            { question: "نظام VxWorks يستخدم بشكل شائع في:", options: ["الهواتف الذكية", "الحواسيب الشخصية", "التطبيقات الصناعية والطبية", "خوادم الويب"], correctAnswer: 2 },
+            { question: "نظام RTLinux هو نسخة معدلة من لينكس لتحقيق ماذا؟", options: ["واجهة مستخدم أفضل", "دعم ألعاب أكثر", "زمن استجابة حقيقي", "استهلاك طاقة أقل"], correctAnswer: 2 },
+            { question: "أي الأنظمة التالية ليس نظام تشغيل مكتبي؟", options: ["Windows", "macOS", "Linux", "iOS"], correctAnswer: 3 },
+            { question: "نظام UNIX يعتبر الأب الروحي لأي من الأنظمة التالية؟", options: ["Windows", "DOS", "Linux و macOS", "جميع ما سبق"], correctAnswer: 2 },
+            { question: "متى بدأ نظام ويندوز من مايكروسوفت؟", options: ["1985", "1995", "2001", "2009"], correctAnswer: 0 },
+            { question: "متى تم إطلاق نظام لينكس لأول مرة بواسطة لينوس تورفالدس؟", options: ["1981", "1991", "2001", "2011"], correctAnswer: 1 },
+            { question: "متى تم إطلاق أول هاتف آيفون بنظام iOS؟", options: ["2005", "2006", "2007", "2008"], correctAnswer: 2 },
+            { question: "في البداية، لأي نوع من الأجهزة تم تطوير نظام أندرويد؟", options: ["للهواتف الذكية", "للساعات الذكية", "للكاميرات الرقمية", "لأجهزة التلفاز"], correctAnswer: 2 },
+            { question: "نظام الملفات NTFS هو النظام الأساسي في أي نظام تشغيل؟", options: ["macOS", "Linux", "Windows", "iOS"], correctAnswer: 2 },
+            { question: "نظام الملفات APFS هو النظام الافتراضي في:", options: ["Windows", "Linux", "أجهزة أبل الحديثة (macOS/iOS)", "Android"], correctAnswer: 2 },
+            { question: "نظام الملفات Ext4 هو الأكثر شيوعًا في:", options: ["Windows", "macOS", "توزيعات Linux", "iOS"], correctAnswer: 2 },
+            { question: "ما اسم التحالف الذي كشف عن نظام أندرويد لأول مرة؟", options: ["تحالف شركات السيارات", "التحالف المفتوح للهواتف النقالة", "تحالف شركات البرمجيات", "تحالف مايكروسوفت وأبل"], correctAnswer: 1 },
+
+            // Section 3: Comparing OS (Windows, macOS, Linux) (20 Questions) - Medium to Tricky
+            { question: "أي نظام تشغيل يوفر أوسع دعم للتطبيقات والألعاب؟", options: ["macOS", "Linux", "Windows", "UNIX"], correctAnswer: 2 },
+            { question: "أي نظام تشغيل يعتبر الأكثر عرضة للفيروسات بسبب انتشاره الواسع؟", options: ["macOS", "Linux", "Windows", "ChromeOS"], correctAnswer: 2 },
+            { question: "أي نظام تشغيل معروف بتكامله الممتاز مع الأجهزة التي يعمل عليها فقط؟", options: ["Windows", "Linux", "macOS", "Android"], correctAnswer: 2 },
+            { question: "ما هي أكبر ميزة لنظام Linux من حيث التكلفة والتخصيص؟", options: ["مكلف وقابل للتخصيص", "مجاني ومفتوح المصدر وقابل للتخصيص بشكل كبير", "سهل الاستخدام للمبتدئين", "يدعم كل الألعاب"], correctAnswer: 1 },
+            { question: "لماذا قد يواجه مستخدم Linux صعوبة في تشغيل بعض البرامج الاحترافية؟", options: ["لأن لينكس بطيء", "بسبب قلة دعم الشركات المصنعة للبرامج لنظام لينكس", "لأن لينكس غير آمن", "لأن لينكس لا يدعم الواجهات الرسومية"], correctAnswer: 1 },
+            { question: "من حيث الأمان الأساسي، أي نظام يعتبر بشكل عام هو الأكثر أمانًا؟", options: ["Windows", "Linux", "Android", "لا يوجد فرق"], correctAnswer: 1 },
+            { question: "أي نظام تشغيل يتطلب عادةً موارد جهاز أعلى ليعمل بكفاءة؟", options: ["توزيعة لينكس خفيفة", "Windows", "ChromeOS", "لا يوجد فرق"], correctAnswer: 1 },
+            { question: "أي نظام تشغيل يوفر أكبر قدر من الحرية للمطورين والمستخدمين المتقدمين؟", options: ["iOS", "Windows", "macOS", "Linux"], correctAnswer: 3 },
+            { question: "ما هو مدير الحزم الشائع في توزيعات ديبيان وأوبونتو؟", options: ["Yum", "Pacman", "APT", "Homebrew"], correctAnswer: 2 },
+            { question: "ميزة (Time Machine) هي أداة نسخ احتياطي مدمجة في أي نظام؟", options: ["Windows", "Linux", "macOS", "Android"], correctAnswer: 2 },
+            { question: "ميزة (System Restore) هي أداة استعادة للنظام في أي نظام؟", options: ["macOS", "Linux", "Windows", "iOS"], correctAnswer: 2 },
+            { question: "ما هو العيب الرئيسي لنظام macOS بالنسبة للميزانية؟", options: ["برامجه غالية", "يتطلب اشتراكًا سنويًا", "يعمل فقط على أجهزة أبل باهظة الثمن", "يستهلك بيانات كثيرة"], correctAnswer: 2 },
+            { question: "ما هي 'توزيعة' لينكس؟", options: ["نسخة من نواة لينكس فقط", "نظام تشغيل كامل مبني على نواة لينكس مع برامج وواجهة", "متجر تطبيقات لينكس", "اسم فيروس"], correctAnswer: 1 },
+            { question: "أي نظام تشغيل هو أساس نظام ChromeOS؟", options: ["Windows", "macOS", "Linux", "DOS"], correctAnswer: 2 },
+            { question: "لماذا يفضل المبرمجون استخدام macOS أو Linux؟", options: ["لأنها أرخص", "بسبب بيئتها الشبيهة بـ UNIX وأدوات سطر الأوامر القوية", "لأنها تدعم ألعاب أكثر", "لأن واجهتها أجمل"], correctAnswer: 1 },
+            { question: "أي نظام يعتمد على 'التحديثات التراكمية' الشهرية (Patch Tuesday)؟", options: ["macOS", "Linux", "Windows", "iOS"], correctAnswer: 2 },
+            { question: "مشكلة 'توافق التعريفات' (Driver Compatibility) أكثر شيوعًا في أي نظام؟", options: ["Windows", "macOS", "Linux", "iOS"], correctAnswer: 2 },
+            { question: "ما هو 'الطرفية' (Terminal) في macOS و Linux؟", options: ["نهاية الجهاز", "واجهة سطر أوامر (CLI) قوية للتحكم في النظام", "برنامج لتعديل الصور", "أداة لتنظيف النظام"], correctAnswer: 1 },
+            { question: "أي نظام تشغيل يستخدم مفهوم 'كل شيء هو ملف'؟", options: ["Windows", "DOS", "الأنظمة الشبيهة بـ UNIX مثل Linux", "macOS فقط"], correctAnswer: 2 },
+            { question: "إذا كنت تبحث عن نظام مجاني ويعمل على أجهزة قديمة جدًا، فما هو خيارك الأفضل؟", options: ["Windows 11", "macOS Sonoma", "توزيعة لينكس خفيفة مثل Lubuntu", "شراء جهاز جديد"], correctAnswer: 2 },
+
+            // Section 4: Comparing Mobile OS (Android vs iOS) (20 Questions) - Medium to Tricky
+            { question: "أي نظام محمول يوفر درجة أعلى من تخصيص الواجهة؟", options: ["iOS", "Android", "Windows Phone", "Symbian"], correctAnswer: 1 },
+            { question: "أي نظام محمول يعتبر 'نظامًا مغلقًا' أو 'حديقة مسورة'؟", options: ["Android", "iOS", "LineageOS", "Ubuntu Touch"], correctAnswer: 1 },
+            { question: "ما هي مشكلة 'تجزئة النظام' (Fragmentation) الأكثر وضوحًا في أي نظام؟", options: ["iOS", "Android", "watchOS", "لا توجد في أي منهما"], correctAnswer: 1 },
+            { question: "من أين يمكن لمستخدمي أندرويد تثبيت التطبيقات؟", options: ["متجر جوجل بلاي فقط", "متجر جوجل بلاي ومصادر خارجية (Sideloading)", "فقط من الكمبيوتر", "لا يمكن تثبيت تطبيقات"], correctAnswer: 1 },
+            { question: "من أين يمكن لمستخدمي iOS تثبيت التطبيقات بشكل رسمي؟", options: ["App Store فقط", "App Store ومصادر خارجية", "من أي موقع", "من خلال البلوتوث"], correctAnswer: 0 },
+            { question: "أي نظام يتلقى تحديثات النظام بشكل أسرع ولجميع الأجهزة في نفس الوقت؟", options: ["Android", "iOS", "كلاهما بنفس السرعة", "يعتمد على الشركة"], correctAnswer: 1 },
+            { question: "ما هي لغة البرمجة الرئيسية التي طورتها أبل لتطبيقات iOS؟", options: ["Kotlin", "Java", "Swift", "C#"], correctAnswer: 2 },
+            { question: "ما هي اللغة التي تدعمها جوجل رسميًا كبديل لـ Java في أندرويد؟", options: ["Swift", "Dart", "Kotlin", "Python"], correctAnswer: 2 },
+            { question: "أي نظام يسمح بتغيير التطبيقات الافتراضية بسهولة أكبر؟", options: ["iOS", "Android", "كلاهما بنفس السهولة", "لا يمكن تغييرها"], correctAnswer: 1 },
+            { question: "ميزة iMessage هي خدمة مراسلة حصرية لأي نظام؟", options: ["Android", "Windows", "iOS", "Linux"], correctAnswer: 2 },
+            { question: "ما هي ميزة AirDrop في أجهزة أبل؟", options: ["خدمة سحابية", "ميزة لمشاركة الملفات لاسلكيًا بين أجهزة أبل القريبة", "متصفح إنترنت", "تطبيق للطقس"], correctAnswer: 1 },
+            { question: "ما هو البديل الأكثر شيوعًا لـ AirDrop في أندرويد؟", options: ["Bluetooth فقط", "Nearby Share", "NFC", "لا يوجد بديل"], correctAnswer: 1 },
+            { question: "أي نظام يعتبر أكثر أمانًا بسبب سياسات متجر التطبيقات الصارمة؟", options: ["Android", "iOS", "كلاهما آمن بنفس الدرجة", "LineageOS"], correctAnswer: 1 },
+            { question: "أي نظام يوفر خيارات أجهزة أكثر تنوعًا من شركات مختلفة؟", options: ["iOS", "Android", "watchOS", "iPadOS"], correctAnswer: 1 },
+            { question: "ما هو المساعد الصوتي الافتراضي في نظام أندرويد؟", options: ["Siri", "Alexa", "Google Assistant", "Cortana"], correctAnswer: 2 },
+            { question: "ما هو المساعد الصوتي الافتراضي في نظام iOS؟", options: ["Bixby", "Google Assistant", "Siri", "Alexa"], correctAnswer: 2 },
+            { question: "تسجيل المكالمات يكون أسهل في أي نظام بشكل عام؟", options: ["iOS", "Android (حسب الإصدار والشركة)", "كلاهما يمنعها", "كلاهما يدعمها بسهولة"], correctAnswer: 1 },
+            { question: "أي نظام سمح باستخدام Widgets على الشاشة الرئيسية منذ فترة أطول؟", options: ["iOS", "Android", "Windows Phone", "Symbian"], correctAnswer: 1 },
+            { question: "ما هو 'الوضع المقيد' (Restricted Mode)؟", options: ["وضع لتسريع الجهاز", "وضع للحد من وظائف الجهاز (رقابة أبوية)", "وضع للمطورين", "وضع لتوفير البيانات"], correctAnswer: 1 },
+            { question: "ما هو الاختلاف الرئيسي في إدارة الملفات بين Android و iOS؟", options: ["لا يوجد اختلاف", "أندرويد يوفر نظام ملفات مفتوح، بينما iOS يقيد الوصول للملفات", "iOS لا يحتوي على ملفات", "أندرويد لا يدعم بطاقات الذاكرة"], correctAnswer: 1 },
+
+            // Section 5: Windows 11 Deep Dive (25 Questions) - Medium to Hard
+            { question: "إذا كان جهازك يحتوي على معالج Intel Core i7 من الجيل السابع، فهل هو متوافق رسميًا مع ويندوز 11؟", options: ["نعم، كل معالجات i7 متوافقة", "لا، معظم معالجات الجيل السابع وما قبله غير مدعومة رسميًا", "فقط إذا كان لديك 16 جيجابايت رام", "يعتمد على كرت الشاشة"], correctAnswer: 1 },
+            { question: "ما هو دور شريحة TPM 2.0 في متطلبات ويندوز 11؟", options: ["تسريع الرسوميات", "توفير ميزات أمان معتمدة على الهاردوير مثل التشفير", "زيادة مساحة التخزين", "تحسين الاتصال بالشبكة"], correctAnswer: 1 },
+            { question: "ما هو نظام الإقلاع الذي يتطلبه ويندوز 11 إجباريًا؟", options: ["Legacy BIOS", "UEFI مع تفعيل ميزة Secure Boot", "DOS", "أي نظام إقلاع"], correctAnswer: 1 },
+            { question: "ما اسم الأداة الرسمية من مايكروسوفت لفحص توافق جهازك مع ويندوز 11؟", options: ["Upgrade Assistant", "PC Health Check", "Windows Defender", "Compatibility Checker"], correctAnswer: 1 },
+            { question: "عند تثبيت ويندوز 11، ما هو الخيار الذي تختاره للاحتفاظ بملفاتك وبرامجك من ويندوز 10؟", options: ["مخصص (Custom)", "ترقية (Upgrade)", "حذف القسم", "فورمات"], correctAnswer: 1 },
+            { question: "ما اسم الميزة الجديدة في ويندوز 11 التي تنظم مجموعات النوافذ المفتوحة؟", options: ["Task Groups", "Window Sets", "Snap Groups", "Virtual Desktops"], correctAnswer: 2 },
+            { question: "أين يقع زر الـ Widgets في ويندوز 11 بشكل افتراضي؟", options: ["في قائمة ابدأ", "على يمين شريط المهام", "على يسار شريط المهام", "في قائمة السياق"], correctAnswer: 2 },
+            { question: "أي تطبيق تم دمجه مباشرة في شريط المهام لإجراء محادثات سريعة؟", options: ["Skype", "Zoom", "Microsoft Teams (Chat)", "Discord"], correctAnswer: 2 },
+            { question: "ما هو التحسين الذي أضافه ويندوز 11 لتجربة الألعاب من Xbox؟", options: ["زيادة عدد الألوان", "Auto HDR و DirectStorage API", "دعم أذرع التحكم فقط", "زيادة سرعة الإنترنت"], correctAnswer: 1 },
+            { question: "كيف تم تغيير تصميم متجر مايكروسوفت في ويندوز 11؟", options: ["لم يتغير", "أعيد تصميمه ليكون أسرع ويدعم أنواعًا مختلفة من التطبيقات", "أصبح أبطأ", "يدعم تطبيقات مايكروسوفت فقط"], correctAnswer: 1 },
+            { question: "لتشغيل تطبيقات أندرويد على ويندوز 11، ما هو المكون الذي يجب تثبيته؟", options: ["Windows Subsystem for Linux", "Windows Subsystem for Android", "Hyper-V", "محاكي خارجي"], correctAnswer: 1 },
+            { question: "ما هو التغيير الرئيسي الذي طرأ على قائمة السياق في ويندوز 11؟", options: ["تمت إزالتها", "أصبحت أكبر حجمًا", "تم تبسيطها مع إخفاء بعض الخيارات تحت 'Show more options'", "أصبحت نصية فقط"], correctAnswer: 2 },
+            { question: "ما هي ميزة 'سطح المكتب الافتراضي'؟", options: ["خلفية شاشة متحركة", "القدرة على إنشاء مساحات عمل متعددة ومنفصلة", "محاكاة نظام آخر", "الوصول عن بعد"], correctAnswer: 1 },
+            { question: "ماذا يعني وجود حساب مايكروسوفت إلزاميًا عند إعداد نسخة Windows 11 Home؟", options: ["يمكنك تخطي هذه الخطوة", "يجب عليك تسجيل الدخول بحساب مايكروسوفت لإكمال الإعداد", "يمكنك استخدام حساب محلي", "يتطلب اشتراك مدفوع"], correctAnswer: 1 },
+            { question: "ما هو التغيير الذي طرأ على أيقونات النظام في ويندوز 11؟", options: ["ظلت كما هي", "أعيد تصميمها لتكون أكثر حداثة وملونة وبزوايا دائرية", "أصبحت بالأبيض والأسود", "أصبحت أصغر حجمًا"], correctAnswer: 1 },
+            { question: "ما هي أداة Rufus وكيف تساعد في تثبيت ويندوز 11؟", options: ["متصفح ويب", "أداة لإنشاء وسائط تثبيت USB وتساعد في تخطي متطلبات TPM", "مكافح فيروسات", "برنامج لتحديث التعريفات"], correctAnswer: 1 },
+            { question: "ما هو ملف ISO؟", options: ["ملف صوتي", "ملف فيديو", "ملف صورة طبق الأصل من قرص يستخدم لتثبيت الأنظمة", "ملف نصي مضغوط"], correctAnswer: 2 },
+            { question: "هل يمكن إعادة قائمة 'ابدأ' إلى الجانب الأيسر في ويندوز 11؟", options: ["لا، مكانها ثابت", "نعم، من خلال إعدادات شريط المهام", "يتطلب برامج خارجية", "فقط في نسخة Pro"], correctAnswer: 1 },
+            { question: "ما هي تقنية DirectStorage؟", options: ["خدمة تخزين سحابي", "واجهة برمجية تسرع تحميل الألعاب من NVMe SSD", "ذاكرة خارجية", "برنامج لضغط الملفات"], correctAnswer: 1 },
+            { question: "ما هي ميزة Auto HDR؟", options: ["تحسين جودة الصوت", "ميزة تطبق تأثيرات HDR على الألعاب التي لا تدعمها أصلاً", "كاميرا عالية الدقة", "تعديل السطوع"], correctAnswer: 1 },
+            { question: "هل يدعم ويندوز 11 تطبيقات Win32 التقليدية؟", options: ["لا، يدعم التطبيقات الجديدة فقط", "نعم، يدعمها بشكل كامل ويمكن إدراجها في المتجر", "يدعمها بأداء ضعيف", "فقط من خلال محاكي"], correctAnswer: 1 },
+            { question: "ما هو التغيير في تجربة استخدام الأجهزة اللوحية والقلم في ويندوز 11؟", options: ["تمت إزالة دعم القلم", "تم تحسينها بإيماءات جديدة واستجابة لمسية للقلم", "لم تتغير", "أصبحت أسوأ"], correctAnswer: 1 },
+            { question: "ما هو 'التركيز' (Focus)؟", options: ["أداة لتكبير الشاشة", "ميزة لتقليل الإشعارات المشتتة لمساعدتك على التركيز", "أداة بحث", "ميزة أمان"], correctAnswer: 1 },
+            { question: "ما هو محرك عرض الويب الافتراضي في ويندوز 11؟", options: ["Trident", "Gecko", "Chromium", "WebKit"], correctAnswer: 2 },
+            { question: "ما هو التحديث الذي طرأ على تطبيق 'الإعدادات' في ويندوز 11؟", options: ["لم يتغير", "أعيد تصميمه بالكامل بتصميم جديد وقائمة تنقل جانبية", "تم دمجه مع لوحة التحكم", "أصبح أبسط"], correctAnswer: 1 },
+
+            // Section 6: Android & iOS Deep Dive (25 Questions) - Hard / Tricky
+            { question: "ما هو 'ART' (Android Runtime) وكيف يختلف عن 'Dalvik'؟", options: ["ART أبطأ", "ART يستخدم تجميع AOT عند تثبيت التطبيق، بينما Dalvik يستخدم JIT", "Dalvik أحدث", "لا فرق جوهري"], correctAnswer: 1 },
+            { question: "ماذا يعني أن تطبيق iOS يتم تشغيله في 'Sandbox'؟", options: ["أنه يعمل على الشاطئ", "أنه يعمل في بيئة معزولة لمنعه من الوصول لبيانات التطبيقات الأخرى", "أنه تطبيق تجريبي", "أنه يعمل ببطء"], correctAnswer: 1 },
+            { question: "ما هو TestFlight؟", options: ["لعبة محاكاة طيران", "منصة من أبل لتوزيع نسخ تجريبية (beta) من التطبيقات", "متجر تطبيقات بديل", "ميزة في iOS"], correctAnswer: 1 },
+            { question: "ما الفرق بين ملفات APK وملفات AAB (Android App Bundle)؟", options: ["لا فرق", "AAB هي صيغة نشر تسمح لجوجل بلاي بإنشاء APK محسن لكل جهاز", "APK أحدث", "AAB للتطبيقات المدفوعة فقط"], correctAnswer: 1 },
+            { question: "ما هي 'App Clips' في iOS؟", options: ["مقاطع فيديو", "أجزاء صغيرة من التطبيق تستخدم لأداء مهمة سريعة دون تنزيل التطبيق الكامل", "أيقونات التطبيقات", "لقطات شاشة"], correctAnswer: 1 },
+            { question: "ما هو 'Project Mainline' في أندرويد؟", options: ["خط قطار", "مبادرة لتحديث مكونات النظام عبر متجر بلاي دون تحديث نظام كامل", "اسم كودي لأندرويد", "مشروع لتسريع الإنترنت"], correctAnswer: 1 },
+            { question: "ميزة 'Sign in with Apple' يمكنها إخفاء بريدك الحقيقي. كيف؟", options: ["باستخدام VPN", "عبر إنشاء بريد إلكتروني عشوائي فريد لكل تطبيق", "لا يمكنها إخفاؤه", "عبر تشفيره فقط"], correctAnswer: 1 },
+            { question: "ما هو الخطر الأمني الرئيسي لعمل 'Rooting' في أندرويد؟", options: ["إبطاء الجهاز", "كسر حاجز الأمان الخاص بالتطبيقات وزيادة احتمالية الإصابة بالبرامج الضارة", "فقدان الضمان فقط", "استهلاك البطارية"], correctAnswer: 1 },
+            { question: "ما هو الخطر الأمني الرئيسي لعمل 'Jailbreaking' في iOS؟", options: ["لا يوجد خطر", "تعطيل آليات الأمان الأساسية للنظام مثل الـ Sandbox", "فقدان البيانات", "لا يؤثر على الأمان"], correctAnswer: 1 },
+            { question: "ما هو 'Google Play Protect'؟", options: ["بوليصة تأمين", "خدمة أمان مدمجة في أندرويد تفحص التطبيقات بحثًا عن سلوك ضار", "برنامج مكافحة فيروسات خارجي", "جدار ناري"], correctAnswer: 1 },
+            { question: "ما هو 'Activation Lock' في iOS وكيف يعمل؟", options: ["قفل التنشيط", "يربط الجهاز بحساب Apple ID ويمنع استخدامه بعد مسحه بدون كلمة المرور", "قفل شاشة عادي", "قفل التطبيقات"], correctAnswer: 1 },
+            { question: "ما هو 'GMS' (Google Mobile Services)؟", options: ["خدمة رسائل", "مجموعة تطبيقات وواجهات برمجة جوجل (مثل الخرائط والمتجر)", "نظام تشغيل", "بروتوكول شبكة"], correctAnswer: 1 },
+            { question: "لماذا لا تحتوي أجهزة هواوي الجديدة على GMS؟", options: ["لأن هواوي لا تحب جوجل", "بسبب قيود تجارية فرضتها حكومة الولايات المتحدة", "لأنها تستخدم نظام آخر", "لأنها تفضل خدمات أخرى"], correctAnswer: 1 },
+            { question: "ما هو 'Material You' في أندرويد؟", options: ["اسم هاتف", "لغة تصميم حديثة تكيف ألوان الواجهة تلقائيًا مع خلفية الشاشة", "ميزة هاردوير", "تطبيق تصميم"], correctAnswer: 1 },
+            { question: "ما هي 'Focus' (التركيز) في iOS؟", options: ["تطبيق كاميرا", "ميزة لإنشاء أوضاع مخصصة (عمل، نوم) تصفي الإشعارات", "لعبة", "أداة لزيادة السطوع"], correctAnswer: 1 },
+            { question: "ما هو 'Android One'؟", options: ["أول إصدار أندرويد", "برنامج يضمن تجربة أندرويد خام وتحديثات سريعة", "هاتف من جوجل", "نسخة مخففة"], correctAnswer: 1 },
+            { question: "ما هو 'CarPlay'؟", options: ["لعبة سيارات", "واجهة من أبل لعرض تطبيقات iOS والتحكم بها على شاشة السيارة", "نظام تشغيل للسيارات", "تطبيق خرائط"], correctAnswer: 1 },
+            { question: "ما هو 'Android Auto'؟", options: ["سيارة من جوجل", "واجهة من جوجل لعرض تطبيقات أندرويد والتحكم بها على شاشة السيارة", "هاتف مخصص للسيارة", "مساعد صوتي"], correctAnswer: 1 },
+            { question: "ما هي ميزة 'Live Text' في iOS؟", options: ["نص متحرك", "ميزة تتعرف على النصوص داخل الصور وتسمح بنسخها أو ترجمتها", "تطبيق دردشة", "خط جديد"], correctAnswer: 1 },
+            { question: "ما هو 'ADB' (Android Debug Bridge)؟", options: ["جسر حقيقي", "أداة سطر أوامر للمطورين للتحكم في جهاز أندرويد من الكمبيوتر", "تطبيق لتصحيح الألوان", "بروتوكول شبكة"], correctAnswer: 1 },
+            { question: "ما هو 'Xcode'؟", options: ["اسم كودي", "بيئة التطوير المتكاملة (IDE) من أبل لتطوير تطبيقاتها", "جهاز من أبل", "لغة برمجة"], correctAnswer: 1 },
+            { question: "ما هو 'AOSP' (Android Open Source Project)؟", options: ["متجر تطبيقات", "النسخة مفتوحة المصدر من أندرويد التي يمكن لأي شخص تعديلها", "مؤتمر للمطورين", "شركة تابعة لجوجل"], correctAnswer: 1 },
+            { question: "ما هو 'Sidecar' في نظام أبل البيئي؟", options: ["دراجة نارية", "ميزة لاستخدام جهاز iPad كشاشة ثانية لجهاز Mac", "تطبيق للرسم", "ملحق للآيفون"], correctAnswer: 1 },
+            { question: "ما هو 'Handoff' في نظام أبل البيئي؟", options: ["تمرير الكرة", "ميزة لبدء مهمة على جهاز أبل وإكمالها على جهاز آخر قريب", "مشاركة الملفات", "الاتصال بالإنترنت"], correctAnswer: 1 },
+            { question: "ما الفرق بين 'الذاكرة النظيفة' و 'الذاكرة المتسخة' (Clean vs Dirty Memory) في إدارة الذاكرة؟", options: ["النظيفة جديدة والمتسخة قديمة", "النظيفة لم تتغير منذ تحميلها من القرص، المتسخة تم تعديلها وتحتاج للحفظ", "النظيفة للصور والمتسخة للنصوص", "لا يوجد فرق"], correctAnswer: 1 },
+
+            // Section 7: Advanced & Tricky Concepts (20 Questions) - Hard
+            { question: "ما هو 'الجمود' (Deadlock) وكيف يمكن لنظام التشغيل التعامل معه؟", options: ["توقف النظام بسبب الحرارة", "حالة تنتظر فيها عمليتان بعضهما البعض، ويمكن التعامل معها بالمنع أو الكشف والاسترداد", "اسم فيروس", "خطأ في الشبكة"], correctAnswer: 1 },
+            { question: "ما هو الفرق بين 'الجدولة الوقائية' (Preemptive) و'الجدولة غير الوقائية' (Non-preemptive)؟", options: ["لا فرق", "الوقائية تسمح للنظام بإيقاف عملية لإعطاء وقت لأخرى، غير الوقائية لا تفعل", "الوقائية أبطأ", "غير الوقائية أحدث"], correctAnswer: 1 },
+            { question: "ما هي 'خوارزمية المصرفي' (Banker's Algorithm)؟", options: ["خوارزمية للمعاملات البنكية", "خوارزمية لتجنب الجمود (Deadlock) في أنظمة التشغيل", "خوارزمية لفرز البيانات", "خوارزمية لتشفير البيانات"], correctAnswer: 1 },
+            { question: "في سياق الذاكرة الافتراضية، ما هو 'Thrashing'؟", options: ["صوت يصدره الهارد ديسك", "حالة يقضي فيها النظام معظم وقته في تبديل الصفحات بين الذاكرة والقرص بدلاً من تنفيذ العمليات", "خطأ في المعالج", "هجوم أمني"], correctAnswer: 1 },
+            { question: "ما الفرق بين 'الرابط الصلب' (Hard Link) و 'الرابط الرمزي' (Symbolic Link) في أنظمة الملفات الشبيهة بيونكس؟", options: ["لا يوجد فرق", "الرابط الصلب هو اسم آخر لنفس الملف، بينما الرابط الرمزي هو ملف يشير إلى ملف آخر", "الرابط الصلب أكبر حجمًا", "الرابط الرمزي أسرع"], correctAnswer: 1 },
+            { question: "ما هو 'inode'؟", options: ["اسم معالج", "هيكل بيانات في أنظمة الملفات الشبيهة بيونكس يخزن معلومات عن ملف (ما عدا اسمه ومحتواه)", "نوع من الذاكرة", "أمر في الطرفية"], correctAnswer: 1 },
+            { question: "ما هو 'RAID' (Redundant Array of Independent Disks)؟", options: ["مبيد حشري", "تقنية لتجميع عدة أقراص صلبة في وحدة واحدة لتحسين الأداء أو توفير التكرار والحماية", "نوع من أنظمة التشغيل", "بروتوكول شبكة"], correctAnswer: 1 },
+            { question: "ما الفرق بين RAID 0 و RAID 1؟", options: ["RAID 0 أبطأ", "RAID 0 (Stripping) يحسن الأداء، بينما RAID 1 (Mirroring) يوفر التكرار بنسخ البيانات", "RAID 1 أسرع", "لا فرق بينهما"], correctAnswer: 1 },
+            { question: "ما هو 'hypervisor'؟", options: ["شاشة عرض فائقة", "برنامج أو هاردوير يقوم بإنشاء وتشغيل الأجهزة الافتراضية (Virtual Machines)", "نظام تشغيل خاص", "مكون في المعالج"], correctAnswer: 1 },
+            { question: "ما الفرق بين المحاكاة الافتراضية (Virtualization) والحاويات (Containers) مثل Docker؟", options: ["الحاويات أثقل", "المحاكاة الافتراضية تحاكي جهازًا كاملاً بنظام تشغيل خاص، بينما الحاويات تشترك في نواة النظام المضيف", "لا فرق", "المحاكاة الافتراضية أحدث"], correctAnswer: 1 },
+            { question: "ما هي 'حالة السباق' (Race Condition)؟", options: ["سباق سيارات", "خطأ يحدث عندما يعتمد سلوك النظام على تسلسل غير متحكم فيه لأحداث متزامنة", "هجوم أمني", "ميزة في الألعاب"], correctAnswer: 1 },
+            { question: "ما هو 'السيمافور' (Semaphore)؟", options: ["إشارة مرور", "متغير أو آلية تستخدم للتحكم في الوصول إلى مورد مشترك بواسطة عمليات متعددة في بيئة متزامنة", "جزء من الذاكرة", "أمر في الشبكات"], correctAnswer: 1 },
+            { question: "في ويندوز، ما هو 'الريجستري' (Registry)؟", options: ["مكتب تسجيل", "قاعدة بيانات هرمية مركزية تخزن الإعدادات والخيارات منخفضة المستوى لنظام التشغيل والبرامج", "ملف نصي عادي", "مجلد النظام"], correctAnswer: 1 },
+            { question: "لماذا يعتبر تعديل الريجستري يدويًا خطيرًا؟", options: ["لأنه يتطلب أدوات خاصة", "لأن أي خطأ يمكن أن يسبب عدم استقرار النظام أو فشل إقلاعه بالكامل", "لأنه يؤدي لفقدان الضمان", "لا يوجد خطر"], correctAnswer: 1 },
+            { question: "ما هو 'System-on-a-Chip' (SoC)؟", options: ["نظام تشغيل على شريحة", "شريحة إلكترونية متكاملة تجمع كل مكونات الكمبيوتر (CPU, GPU, Memory) في دائرة واحدة", "برنامج صغير", "نوع من الحساسات"], correctAnswer: 1 },
+            { question: "ما الفرق بين معمارية ARM و x86؟", options: ["ARM أقدم", "ARM (RISC) تركز على كفاءة الطاقة وتستخدم في الهواتف، x86 (CISC) تركز على الأداء العالي وتستخدم في الحواسيب", "x86 أكفأ في استهلاك الطاقة", "لا فرق كبير"], correctAnswer: 1 },
+            { question: "ما هو 'ZFS'؟", options: ["اسم شركة", "نظام ملفات ونظام إدارة حجم منطقي متقدم يشتهر بحماية البيانات القوية وميزاته المتقدمة", "بروتوكول تشفير", "نوع من الذاكرة"], correctAnswer: 1 },
+            { question: "ما هو 'SELinux' (Security-Enhanced Linux)؟", options: ["توزيعة لينكس", "وحدة أمان في نواة لينكس توفر آلية لدعم سياسات التحكم في الوصول الإلزامية (MAC)", "برنامج مكافحة فيروسات", "جدار ناري"], correctAnswer: 1 },
+            { question: "في أي إصدار أندرويد تم تقديم 'ART' كبيئة تشغيل افتراضية بدلًا من 'Dalvik'؟", options: ["KitKat (4.4)", "Lollipop (5.0)", "Marshmallow (6.0)", "Nougat (7.0)"], correctAnswer: 1 },
+            { question: "ما هي 'App Nap' في macOS؟", options: ["قيلولة للتطبيقات", "ميزة تقوم تلقائيًا بتقليل استهلاك الموارد للتطبيقات غير النشطة والمخفية", "تطبيق للنوم", "وضع لتوفير الطاقة"], correctAnswer: 1 }
+
+        ];
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function showQuestion() {
+            isAnswered = false; // Reset guard flag for the new question
+            quizContainer.innerHTML = '';
+            const currentQuestion = questions[currentQuestionIndex];
+
+            const questionElement = document.createElement('div');
+            questionElement.className = "question-fade-in";
+            questionElement.innerHTML = `
+                <h2 class="text-2xl font-bold mb-6 text-center text-gray-100">${currentQuestion.question}</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="options-container">
+                    ${currentQuestion.options.map((option, index) => `
+                        <label class="option-label block p-4 rounded-xl cursor-pointer text-lg">
+                            <input type="radio" name="option" value="${index}" class="hidden">
+                            ${option}
+                        </label>
+                    `).join('')}
+                </div>
+            `;
+            quizContainer.appendChild(questionElement);
+            
+            const options = document.querySelectorAll('.option-label');
+            options.forEach(option => {
+                option.addEventListener('click', selectAnswer);
+            });
+            
+            updateProgress();
+        }
+
+        function selectAnswer(e) {
+            if (isAnswered) return; // Prevent multiple clicks/answers
+            isAnswered = true;
+
+            const selectedLabel = e.currentTarget;
+            const userAnswer = parseInt(selectedLabel.querySelector('input').value);
+            const currentQuestion = questions[currentQuestionIndex];
+
+            const allLabels = document.querySelectorAll('.option-label');
+            allLabels.forEach(label => {
+                label.classList.add('selected'); // Disable further clicks
+            });
+
+            if (userAnswer === currentQuestion.correctAnswer) {
+                score++;
+                selectedLabel.classList.add('correct');
+            } else {
+                selectedLabel.classList.add('incorrect');
+                // Highlight the correct answer
+                allLabels[currentQuestion.correctAnswer].classList.add('correct');
+            }
+
+            // Automatically move to the next question after a delay
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < questions.length) {
+                    showQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1200); // 1.2 second delay
+        }
+        
+        function updateProgress() {
+             currentQNum.textContent = currentQuestionIndex + 1;
+        }
+
+        function showResults() {
+            quizContainer.classList.add('hidden');
+            progressContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+            finalScoreElement.textContent = score;
+
+             let resultColor = score >= (questions.length * 0.6) ? 'text-green-400' : 'text-red-400';
+             if (score >= (questions.length * 0.8)) {
+                resultColor = 'text-blue-400';
+             }
+             if (score == questions.length) {
+                resultColor = 'text-yellow-400';
+             }
+
+             finalScoreElement.parentElement.classList.add(resultColor);
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            shuffleArray(questions);
+            quizContainer.classList.remove('hidden');
+            progressContainer.classList.remove('hidden');
+            resultsContainer.classList.add('hidden');
+            finalScoreElement.parentElement.classList.remove('text-green-400', 'text-red-400', 'text-blue-400', 'text-yellow-400');
+            showQuestion();
+        }
+
+        resetBtnFinal.addEventListener('click', resetQuiz);
+
+        // Start Quiz
+        shuffleArray(questions);
+        showQuestion();
+
+    </script>
+</body>
+</html>
